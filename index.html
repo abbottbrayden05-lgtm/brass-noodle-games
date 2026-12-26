@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Brass Noodle Games</title>
+<meta name="description" content="Brass Noodle Games is a small independent game studio. Our first game is in the works.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f3032">
+<meta property="og:title" content="Brass Noodle Games">
+<meta property="og:description" content="A small independent game studio. Our first game is in the works.">
+<meta property="og:image" content="https://brassnoodlegames.com/intro-poster.jpg">
+<meta property="og:url" content="https://brassnoodlegames.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="favicon.png">
+<link rel="preload" as="image" href="gus.webp">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--edge:#0f3032;--teal:#226a6a;--deep:#0a2325;--brass:#dda63f;--cream:#f1e6cf;--sea:#7fccba;--ink:#0f3032}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--cream);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h2{font:400 clamp(38px,5.6vw,72px)/1.04 Anton,Impact,sans-serif;margin:0 0 20px;text-wrap:balance}
+p{margin:0 0 16px;max-width:56ch}
+a{color:inherit;text-underline-offset:5px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:4px}
+.in{max-width:1320px;margin:auto;padding-inline:max(5vw,18px)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+
+.hero{background:radial-gradient(ellipse 62% 70% at 47% 42%,var(--teal),var(--edge));min-height:min(100svh,900px);display:flex;flex-direction:column}
+nav{display:flex;gap:6px;justify-content:flex-end;width:100%;padding-block:14px}
+nav a{padding:10px 14px;text-decoration:none;font-weight:600;min-height:44px}
+nav a:hover{text-decoration:underline}
+.scene{flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:clamp(12px,3vw,52px)}
+#gus{position:relative;display:block;width:100%;max-width:calc(68svh*.84);justify-self:end;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#gus img{width:100%}
+#gus canvas{position:absolute;inset:0;width:100%;height:100%}
+#gus.live img{visibility:hidden}
+.words{position:relative;width:100%;max-width:590px;aspect-ratio:1103/976}
+.words img{position:absolute;inset:0;width:100%}
+.words .b2,.words.crooked .b1{visibility:hidden}.words.crooked .b2{visibility:visible}
+.words .hop{animation:hop .34s cubic-bezier(.2,1.5,.5,1)}
+@keyframes hop{0%{transform:translateX(-7%) scale(.9)}55%{transform:translateX(.6%) scale(1.02)}}
+.hint{text-align:center;margin:0 auto;padding-block:8px 34px;max-width:none}
+
+.game{background:var(--deep);overflow:hidden}
+.game .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,5vw,80px);align-items:end}
+.game .txt{align-self:center;padding-block:clamp(56px,9vw,130px)}
+.game .txt p{font-size:clamp(18px,1.7vw,21px);max-width:26em;margin:0}
+
+.studio{background:var(--edge);padding-block:clamp(56px,8vw,120px)}
+.studio .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 clamp(26px,6vw,90px);margin-bottom:clamp(28px,4vw,52px)}
+video{width:100%;display:block;background:var(--edge);aspect-ratio:16/9}
+
+.press{background:var(--cream);color:var(--ink);padding-block:clamp(56px,7vw,104px)}
+.press .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(26px,6vw,90px)}
+.press table{border-collapse:collapse;width:100%;align-self:end}
+.press th,.press td{text-align:left;padding:12px 12px 12px 0;border-top:1px solid #0f303240;vertical-align:top}
+.press th{width:7.5em;font-weight:600}
+#copy{font:600 16px Archivo,sans-serif;background:var(--ink);color:var(--cream);border:0;border-radius:4px;padding:12px 18px;min-height:46px;cursor:pointer}
+#copy:hover{background:var(--teal)}
+.press :focus-visible{outline-color:var(--ink)}
+.files{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.files a{display:block;font-weight:600;font-size:15px}
+.files span{display:block;position:relative;height:clamp(110px,17vw,210px);margin-bottom:10px;padding:14px;background:var(--edge)}
+.files .light{background:#fffaf0}
+.files img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+
+.hello{background:var(--deep);padding-block:clamp(56px,7vw,104px)}
+.hello h2{margin-bottom:8px}
+.hello a{display:inline-block;color:var(--brass);font:400 clamp(21px,4.2vw,50px)/1.3 Anton,Impact,sans-serif;padding-block:6px;margin-right:28px}
+footer{background:var(--deep);padding-block:0 30px}
+footer .in{display:flex;align-items:center;gap:14px}
+footer p{margin:0}footer a{margin-left:auto;padding-block:10px}
+@media(max-width:760px){
+.hero{min-height:min(100svh,820px)}
+.scene{grid-template-columns:1fr;align-content:center;gap:20px}
+#gus{width:min(74vw,42svh);justify-self:center;translate:3% 0}
+.words{width:min(66vw,38svh);justify-self:center}
+.game .in,.studio .top,.press .in{grid-template-columns:1fr}
+.game .txt{padding-bottom:20px}
+.files{gap:10px}.files span{padding:8px}.files a{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><h1>Brass Noodle Games</h1>
+<nav class="in" aria-label="Main"><a href="#game">Game</a><a href="#studio">Studio</a><a href="#press">Press kit</a></nav>
+<div class="in scene"><button id="gus" aria-label="Poke Gus the brass noodle"><img src="gus.webp" alt="" width="892" height="1062"><canvas width="892" height="1062" aria-hidden="true"></canvas></button>
+<div class="words" id="words" aria-hidden="true"><img class="b1" src="brass.webp" alt=""><img class="b2" src="brass2.webp" alt=""><img src="noo.webp" alt=""><img src="dle.webp" alt=""><img src="games.webp" alt=""></div></div>
+<p class="in hint" id="hint" aria-live="polite">This is Gus. Go on, poke him. He knows five notes.</p>
+</header>
+<section class="game" id="game"><div class="in"><div class="txt"><h2>Our first game is a secret</h2>
+<p>Gus knows what it is. He's not allowed to say. When it's ready, you'll see it here first.</p><p id="store" hidden></p></div>
+<img src="peek.webp" alt="Gus looking away" width="1447" height="849" loading="lazy"></div></section>
+<section class="studio" id="studio"><div class="in"><div class="top"><h2>Small studio, odd ideas</h2><div>
+<p>Brass Noodle Games is an independent game studio, and we're working on our first game.</p>
+<p>It won't be the last. The next one could be a completely different kind, as long as it's fun to play with your friends or on your own at 1 a.m.</p>
+<p>That's Gus on the job. Turn the sound on and wait for the end.</p></div></div>
+<video controls playsinline preload="none" poster="intro-poster.jpg" src="intro.mp4" aria-label="Brass Noodle Games studio intro, 10 seconds, with sound"></video></div></section>
+<section class="press" id="press"><div class="in"><div><h2>Press kit</h2>
+<p id="blurb">Brass Noodle Games is a small independent game studio. Its first game is in development and hasn't been announced yet.</p>
+<button id="copy">Copy this description</button></div>
+<table><tr><th>Studio</th><td>Brass Noodle Games</td></tr><tr><th>Type</th><td>Independent game studio</td></tr><tr><th>First game</th><td>In development, not announced</td></tr></table>
+<ul class="files"><li><a href="logo-for-light.png" target="_blank"><span class="light"><img src="logo-for-light.png" alt="" loading="lazy"></span>Logo for light</a></li><li><a href="logo-for-dark.png" target="_blank"><span><img src="logo-for-dark.png" alt="" loading="lazy"></span>Logo for dark</a></li><li><a href="icon.png" target="_blank"><span><img src="icon.png" alt="" loading="lazy"></span>Icon</a></li></ul>
+</div></section>
+<section class="hello" id="hello" hidden><div class="in"><h2>Say hello</h2></div></section>
+<footer><div class="in"><p>© 2026 Brass Noodle Games</p><a href="#">Back to Gus</a></div></footer>
+<script>{
+// Fill these in when they exist. Each one shows up on the page by itself.
+const steam='', email='hello@brassnoodlegames.com', links=[/* ['YouTube','https://...'], ['Discord','https://...'] */];
+const $=i=>document.getElementById(i),add=(box,t,u)=>{const a=document.createElement('a');a.href=u;a.textContent=t;box.append(a)};
+if(steam){$('store').hidden=false;add($('store'),'Wishlist on Steam',steam)}
+if(email||links.length){const f=$('hello');f.hidden=false;const b=f.firstElementChild;if(email)add(b,email,'mailto:'+email);links.forEach(l=>add(b,l[0],l[1]))}
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('blurb').textContent);b.textContent='Copied'}catch{b.textContent='Select the text above to copy it'}setTimeout(()=>b.textContent='Copy this description',1800)});
+
+const gus=$('gus'),hint=$('hint'),words=$('words'),cv=gus.querySelector('canvas'),g=cv.getContext('2d');
+const EX=91,EY=166,EW=517,EH=217,BLINK=15;
+const load=n=>{const i=new Image();i.src=n+'.webp';return i.decode().then(()=>i)};
+let base,eyes,K=[],P=[],col=2,row=1,mode='idle',shut=false,seq=0;
+const eye=n=>{g.clearRect(0,0,892,1062);g.drawImage(base,0,0);g.clearRect(EX,EY,EW,EH);g.drawImage(eyes,n*EW,0,EW,EH,EX,EY,EW,EH)};
+const full=im=>{g.clearRect(0,0,892,1062);g.drawImage(im,0,0)};
+const idle=()=>{if(mode==='idle'&&eyes)eye(shut?BLINK:row*5+col)};
+Promise.all([load('gus'),load('eyes')]).then(([b,e])=>{base=b;eyes=e;idle();gus.classList.add('live');
+  Promise.all([0,1,2,3,4,5,6].map(i=>load('k'+i))).then(a=>K=a);Promise.all([0,1,2,3,4,5,6,7,8,9].map(i=>load('p'+i))).then(a=>P=a)}).catch(()=>{});
+// His eyes follow the pointer. When he poots, he stares at you instead.
+addEventListener('pointermove',e=>{if(mode!=='idle')return;const b=gus.getBoundingClientRect(),s=v=>v<-1.1?0:v<-.35?1:v<=.35?2:v<=1.1?3:4;
+  const c=s((e.clientX-(b.left+b.width*.38))/(innerWidth*.28)),y=(e.clientY-(b.top+b.height*.25))/(innerHeight*.3),r=y<-.4?0:y>.6?2:1;if(c!==col||r!==row){col=c;row=r;idle()}});
+(function again(){setTimeout(()=>{if(!document.hidden){shut=true;idle();setTimeout(()=>{shut=false;idle()},110)}again()},2400+Math.random()*3400)})();
+// steps: [milliseconds from the start, picture]
+const play=st=>{const me=++seq,t0=performance.now();mode='play';let k=0;(function f(){if(me!==seq)return;const t=performance.now()-t0;let d=null;while(k<st.length&&t>=st[k][0])d=st[k++][1];if(d)d==='end'?(mode='idle',idle()):full(d);if(k<st.length)requestAnimationFrame(f)})()};
+const notes=[1,2,3,4,5].map(n=>{const a=new Audio('note'+n+'.mp3');a.preload='auto';return a});
+let i=0;
+gus.addEventListener('click',()=>{
+  const n=i%5,a=notes[n];notes.forEach(x=>{if(x!==a)x.pause()});a.currentTime=0;a.play().catch(()=>{});
+  if(n===4){if(P.length===10)play([[0,P[0]],[25,P[1]],[50,P[2]],[75,P[3]],[100,P[4]],[140,P[5]],[190,P[6]],[290,P[7]],[720,P[8]],[1250,P[9]],[2700,'end']]);setTimeout(()=>words.classList.add('crooked'),70)}
+  else{const L=[520,330,480,1350][n];if(K.length===7)play([[0,K[1]],[35,K[2]],[80,K[3]],[140,K[4]],[220,K[5]],[330,K[6]],[L,'end']]);
+    if(n===0)words.classList.remove('crooked');const w=words.children[[0,2,3,4][n]];w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop')}
+  hint.textContent=n===4?'Excuse you.':n===3?'One more.':'Keep going.';i++;
+});
+document.querySelector('footer a').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0});gus.focus({preventScroll:true})});
+}</script></body></html>
